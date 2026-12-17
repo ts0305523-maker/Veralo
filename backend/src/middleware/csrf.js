@@ -1,0 +1,6 @@
+'use strict';
+const crypto=require('node:crypto');
+function enabled(){return process.env.AUTH_COOKIES==='true'||(process.env.NODE_ENV==='production'&&process.env.AUTH_COOKIES!=='false');}
+function issueCsrf(res){const token=crypto.randomBytes(32).toString('hex');const secure=process.env.NODE_ENV==='production'||process.env.COOKIE_SECURE==='true';const sameSite=process.env.COOKIE_SAMESITE||(secure?'none':'lax');res.cookie('csrf_token',token,{httpOnly:false,secure,sameSite,path:'/',maxAge:30*24*60*60*1000,...(process.env.COOKIE_DOMAIN?{domain:process.env.COOKIE_DOMAIN}:{})});return token;}
+function csrfProtection(req,res,next){if(!enabled()||!req.cookies?.access_token||['GET','HEAD','OPTIONS'].includes(req.method))return next();const cookie=req.cookies.csrf_token,header=req.get('X-CSRF-Token');if(!cookie||!header||cookie.length!==header.length||!crypto.timingSafeEqual(Buffer.from(cookie),Buffer.from(header)))return res.status(403).json({error:'CSRF validation failed',code:'CSRF_INVALID'});const origin=req.get('Origin');const allowed=(process.env.CORS_ORIGINS||process.env.FRONTEND_ORIGIN||'').split(',').map(x=>x.trim()).filter(Boolean);if(origin&&!allowed.includes(origin))return res.status(403).json({error:'Origin not allowed'});next();}
+module.exports={enabled,issueCsrf,csrfProtection};
