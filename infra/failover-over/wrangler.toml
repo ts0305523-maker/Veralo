@@ -1,0 +1,16 @@
+name = "veralo-api-failover"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+HEALTH_PATH = "/ready"
+BACKUP_MODE = "warm"
+ORIGIN_TIMEOUT_MS = "12000"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Configure these as encrypted Worker secrets / variables in the Cloudflare dashboard:
+# PRIMARY_ORIGIN, BACKUP_ORIGIN, EDGE_SHARED_SECRET, DAYTONA_PREVIEW_TOKEN,
+# DAYTONA_API_KEY (cold mode only), DAYTONA_SANDBOX_ID, DAYTONA_START_URL,
+# ALERT_WEBHOOK_URL. Never commit secret values.
