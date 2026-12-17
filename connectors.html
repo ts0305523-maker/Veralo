@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Accounting connectors — VERALO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/auth.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="dashboard.html" class="brand u-inline-02">
+      <img src="assets/brand/veralo-logo-horizontal-dark.svg" alt="VERALO" height="32" class="u-inline-03">
+    </a>
+    <div class="navlinks">
+      <a href="invoices.html">Documents</a>
+      <a href="invoice-maker.html">Invoice maker</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </nav>
+  <h1>Accounting connectors</h1>
+  <p class="muted">CSV export works for QuickBooks Online, Xero and Polish tools without provider approval. Live OAuth sync only after credentials and approval — statuses stay honest.</p>
+  <div id="registry" class="grid"></div>
+  <h2 class="u-inline-08">Your connections</h2>
+  <div id="connections"></div>
+  <h2 class="u-inline-08">Export CSV</h2>
+  <div class="card">
+    <label>Provider
+      <select id="exportProvider">
+        <option value="quickbooks">QuickBooks Online</option>
+        <option value="xero">Xero</option>
+        <option value="fakturownia">Fakturownia</option>
+        <option value="wfirma">wFirma</option>
+        <option value="infakt">inFakt</option>
+        <option value="ifirma">iFirma</option>
+        <option value="generic_api">Generic</option>
+      </select>
+    </label>
+    <label>Document IDs (comma-separated UUIDs)
+      <input id="docIds" type="text" placeholder="uuid,uuid,…" />
+    </label>
+    <button class="btn" id="exportBtn" type="button">Download CSV</button>
+    <p id="exportMsg" class="muted"></p>
+  </div>
+</div>
+<script src="js/connectors-inline1.js"></script>
+</body>
+</html>

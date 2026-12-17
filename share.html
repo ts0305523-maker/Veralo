@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shared documents — VERALO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="index.html" class="brand u-inline-02">
+      <img src="assets/brand/veralo-logo-horizontal-dark.svg" alt="VERALO" height="32" class="u-inline-03">
+    </a>
+  </nav>
+  <h1>Shared documents</h1>
+  <p class="muted">You do not need an account to view these files. Links expire and can be revoked by the sender.</p>
+  <div class="card" id="gate">
+    <label>Password (if required) <input id="password" type="password" autocomplete="off" /></label>
+    <button class="btn" id="openBtn" type="button">Open</button>
+    <p id="msg" class="muted"></p>
+  </div>
+  <div id="list" class="u-inline-05"></div>
+  <p class="muted u-inline-06">VERALO is a validation and preparation aid, not tax, legal or accounting advice.</p>
+</div>
+<script src="js/share-inline1.js"></script>
+</body>
+</html>

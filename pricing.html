@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pricing — VERALO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/pricing.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/veralo-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/veralo-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="index.html" class="brand u-inline-02">
+      <img src="assets/brand/veralo-logo-horizontal-dark.svg" alt="VERALO" height="32" class="u-inline-03 brand-logo-dark">
+    </a>
+    <div class="navlinks">
+      <a href="country-status.html">Country status</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Log in</a>
+      <a class="btn" href="signup.html">Start free trial</a>
+    </div>
+  </nav>
+
+  <h1>Simple, honest pricing</h1>
+  <p class="muted">Country packs are available across 67 jurisdictions. Each country has its own assurance tier, evidence and limitations. Plan limits and regional prices are shown from the billing catalogue.</p>
+
+  <div class="card u-inline-13">
+    <strong>Government e-invoicing</strong>
+    <p class="muted u-inline-14">Government e-invoicing (live submission to tax authorities) is <strong>not available yet</strong>. Coming in the next update. Standard invoice validation, exports and the Invoice Maker are included now. No purchase button for government connectors in this release.</p>
+  </div>
+
+  <section class="card"><label for="pricingCountry">Billing country</label><select id="pricingCountry"><option value="">Select your billing country</option></select><div class="button-row"><button type="button" class="btn secondary" data-interval="month">Monthly</button><button type="button" class="btn secondary" data-interval="year">Annual</button></div><p id="pricingNote" class="muted"></p></section>
+  <div class="grid" id="plansGrid">
+    <div class="card"><p class="muted">Loading plans…</p></div>
+  </div>
+
+  <section class="u-inline-15">
+    <h2>What counts as one document?</h2>
+    <ul class="muted">
+      <li>One invoice, credit note, receipt, etc. = one document.</li>
+      <li>A file with several invoices counts as one document <em>per detected invoice</em>.</li>
+      <li>Up to 10 pages per document; every additional 10 pages counts as another document.</li>
+      <li>Re-processing a stored document does not count again. New uploads do.</li>
+      <li>Created invoices (Invoice Maker) use a <strong>separate</strong> meter from processed documents.</li>
+    </ul>
+  </section>
+
+  <section class="u-inline-08">
+    <h2>Trial</h2>
+    <p class="muted">3-day Professional trial after email + phone verification. Usage capped during trial (30 documents, 50 AI messages). Optional +4 day extension after real use (feature flag). No card required for trial.</p>
+  </section>
+
+  <p id="disclaimer" class="muted u-inline-16"></p>
+</div>
+<script src="js/pricing-inline1.js"></script>
+</body>
+</html>

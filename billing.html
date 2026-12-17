@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Billing</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/veralo-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/veralo-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="dashboard.html">VERALO</a>
+    <div class="navlinks">
+      <a href="pricing.html">Plans</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </nav>
+  <h1>Billing</h1>
+  <p id="info" class="muted">Loading…</p><section class="card"><h2>Usage meters</h2><div id="usageMeters">Loading…</div></section>
+  <button id="portal" class="btn">Open billing portal (cancel / update card)</button><section class="card"><h2>Trial</h2><p id="trialStatus">Loading trial status…</p><button id="extendTrial" class="btn secondary" hidden>Request one-time 4-day extension</button><div id="trialFeedback" hidden><label for="rating">Rate your trial</label><select id="rating"><option value="">Choose rating</option><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select><label for="feedback">What could be improved?</label><textarea id="feedback" rows="3"></textarea><button id="sendFeedback" class="btn">Submit feedback</button></div><p id="trialMsg" role="status"></p></section>
+  <div id="msg"></div>
+</div>
+<script defer src="js/billing-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/veralo-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/veralo-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body data-module="engineering-studio">
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="dashboard.html">VERALO</a>
+    <div class="navlinks"><a href="dashboard.html">Dashboard</a></div>
+  </nav>
+  <h1>Engineering Studio</h1>
+  <p class="muted">Describe your input. Analysis runs through multi-provider AI with fallback. Results are decision support only — verify independently.</p>
+  <textarea id="input" class="input" rows="4" placeholder="Your context or question..."></textarea>
+  <button id="run" class="btn">Run analysis</button>
+  <div id="out" class="panel u-inline-01"></div>
+</div>
+
+<script defer src="js/intelligence.js"></script>
+</body>
+</html>

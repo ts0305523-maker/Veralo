@@ -1,0 +1,98 @@
+# Local development stack. Production uses PostgreSQL processing_jobs; Redis is not required.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: veralo
+      POSTGRES_PASSWORD: veralo
+      POSTGRES_DB: veralo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veralo -d veralo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio12345
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - miniodata:/data
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: ["/bin/sh", "-c"]
+    command: >-
+      until mc alias set local http://minio:9000 minio minio12345; do sleep 2; done;
+      mc mb --ignore-existing local/veralo;
+      mc mb --ignore-existing local/veralo-backups;
+
+  clamav:
+    image: clamav/clamav:stable
+    ports:
+      - "3310:3310"
+
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://veralo:veralo@db:5432/veralo
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: minio
+      S3_SECRET_KEY: minio12345
+      S3_BUCKET: veralo
+      BACKUP_S3_BUCKET: veralo-backups
+      S3_FORCE_PATH_STYLE: "true"
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: 3310
+      NODE_ENV: development
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_started
+
+  worker:
+    build: ./backend
+    command: ["node", "src/worker.js"]
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://veralo:veralo@db:5432/veralo
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: minio
+      S3_SECRET_KEY: minio12345
+      S3_BUCKET: veralo
+      BACKUP_S3_BUCKET: veralo-backups
+      S3_FORCE_PATH_STYLE: "true"
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: 3310
+      NODE_ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_started
+
+volumes:
+  pgdata:
+  miniodata:

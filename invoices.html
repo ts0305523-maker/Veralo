@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invoices — InvoiceBridge</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/invoices.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/veralo-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/veralo-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a class="brand" href="dashboard.html">VERALO</a>
+    <div class="navlinks">
+      <a href="workspaces.html">Clients</a><a href="suppliers.html">Suppliers</a><a href="collaboration.html">Collaboration</a>
+      <a href="dashboard.html">Dashboard</a>
+      <button class="btn secondary" data-logout>Log out</button>
+    </div>
+  </nav>
+  <main>
+    <div class="eyebrow">InvoiceBridge</div>
+    <h1>Documents</h1>
+    <p class="muted">Upload or enter invoice data. We validate against your country pack. Government e-invoicing is not available in v4.0. We prepare structured records and validation evidence only.</p>
+
+    <section class="panel">
+      <h3>Add document (manual / extracted)</h3>
+      <label for="workspace">Workspace</label><select id="workspace" class="input"><option value="">Select workspace</option></select><p><a href="workspaces.html">Create or manage workspaces</a></p>
+      <label for="country">Country for this document</label><select id="country" class="input"><option value="">Select country</option></select>
+      <label>Source</label>
+      <select id="source" class="input">
+        <option value="manual">Manual entry</option>
+        <option value="pdf">PDF</option>
+        <option value="camera">Camera / scan</option>
+        <option value="import">Import</option>
+      </select>
+      <label>Invoice image (camera or upload)</label>
+      <input id="invoiceImage" class="input" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment">
+      <button id="runOcr" class="btn secondary" type="button">Read invoice image (OCR)</button>
+      <h3>Resumable bulk uploader</h3><p class="muted">Uploads in 5 MB chunks to object storage. Interrupted sessions can resume in this browser session.</p><input id="bulkFiles" class="input" type="file" multiple accept="application/pdf,image/jpeg,image/png,image/webp"><button id="uploadBulk" class="btn secondary" type="button">Upload selected files</button><div id="bulkStatus" aria-live="polite"></div>
+      <p class="muted" id="ocrStatus">Images use OCR and text PDFs use text extraction. Scanned PDFs are rasterized and processed in the background. Storage and malware scanning must be configured. Suggestions require human review.</p>
+      <details><summary>View extracted text</summary><pre id="ocrPreview" class="panel u-inline-10"></pre></details>
+      <label>Invoice number</label>
+      <input id="inv_num" class="input" placeholder="INV-001">
+      <label>Supplier / Seller</label>
+      <input id="supplier" class="input">
+      <label>Buyer</label>
+      <input id="buyer" class="input">
+      <label>Date (YYYY-MM-DD)</label>
+      <input id="date" class="input" type="date">
+      <label>Net amount</label>
+      <input id="net" class="input" type="number" step="0.01">
+      <label>VAT amount</label>
+      <input id="vat_amount" class="input" type="number" step="0.01">
+      <label>VAT / tax rate (if known)</label>
+      <input id="vat" class="input" placeholder="e.g. 16%">
+      <label>Total</label>
+      <input id="total" class="input" type="number" step="0.01">
+      <label>TIN / NIP / Tax ID</label>
+      <input id="tax_id" class="input">
+      <button id="saveDoc" class="btn">Save & validate</button>
+      <div id="msg"></div>
+    </section>
+
+    <section class="panel"><h3>AI Fix All</h3><p class="muted">Select documents to request evidence-linked suggestions. Original files remain unchanged. A reviewer must approve each proposed correction.</p><button id="fixAllPropose" class="btn secondary" type="button">Generate AI proposals for selected</button> <button id="fixAllZip" class="btn secondary" type="button">Download approved corrected copies (ZIP)</button><div id="fixAllStatus" aria-live="polite"></div><div id="fixAllProposals"></div></section>
+    <section class="card"><h3>AI assistant</h3><p id="aiMeter" class="muted">AI messages: loading…</p><label for="aiQuestion">Ask about a document in the selected workspace</label><textarea id="aiQuestion" rows="3"></textarea><button id="aiAsk" class="btn secondary" type="button">Ask assistant</button><div id="aiAnswer" aria-live="polite"></div></section>
+    <section class="u-inline-08">
+      <h3>Recent documents</h3>
+      <div id="list">Loading…</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

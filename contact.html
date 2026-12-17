@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — VERALO</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/veralo-icon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/veralo-icon.png">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="index.html" id="brandName" aria-label="VERALO home" class="brand u-inline-02">
+      <img src="assets/brand/veralo-logo-horizontal-dark.svg" alt="VERALO" height="32" class="u-inline-03 brand-logo-dark">
+    </a>
+      <div class="navlinks">
+        <a href="pricing.html">Pricing</a>
+        <a href="country-status.html">Country status</a>
+        <a href="login.html">Sign in</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Contact</div>
+      <h1>Get in touch</h1>
+      <p class="muted">Business contact and product updates only. Invoice delivery is not sent through these channels.</p>
+    </header>
+
+    <div class="grid">
+      <div id="emailCard" class="card u-inline-04">
+        <h3>Email</h3>
+        <p><a id="supportEmail" href="#"></a></p>
+      </div>
+      <div id="waCard" class="card u-inline-04">
+        <h3>WhatsApp</h3>
+        <p class="muted">Chat with the team</p>
+        <a class="btn" id="waLink" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <div id="waChannelCard" class="card u-inline-04">
+        <h3>Updates channel</h3>
+        <p class="muted">Follow product announcements</p>
+        <a class="btn secondary" id="waChannelLink" target="_blank" rel="noopener">Follow updates</a>
+      </div>
+      <div id="fbCard" class="card u-inline-04">
+        <h3>Facebook</h3>
+        <a id="fbLink" target="_blank" rel="noopener">Visit page</a>
+      </div>
+    </div>
+
+    <p id="todoNotice" class="notice u-inline-04">
+      Contact channels are not configured yet. The owner must set real values in site_config / js/config.js (no invented numbers or URLs).
+    </p>
+
+    <p class="disclaimer" id="disclaimer"></p>
+    <footer class="footer"><span id="footerBrand">VERALO</span></footer>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/contact-inline1.js"></script>
+</body>
+</html>

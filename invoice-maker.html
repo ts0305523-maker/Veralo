@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; connect-src 'self' https://api.YOUR-DOMAIN https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invoice Maker — VERALO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/invoice-maker.js"></script>
+  <link rel="icon" href="assets/brand/veralo-icon.svg" type="image/svg+xml">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <a href="dashboard.html" class="brand u-inline-02">
+      <img src="assets/brand/veralo-logo-horizontal-dark.svg" alt="VERALO" height="32" class="u-inline-03">
+    </a>
+    <div class="navlinks">
+      <a href="invoices.html">Documents</a>
+      <a href="workspaces.html">Workspaces</a>
+      <a href="settings.html">Settings</a>
+    </div>
+  </nav>
+
+  <h1>Standard Invoice Maker</h1>
+  <p class="muted">Create standard (non-government) invoices, credit notes and proformas. Required fields come from the country pack where sourced. Government-format files and live submission are <strong>not available in this release</strong>.</p>
+
+  <div id="mandateBanner" class="card u-inline-18"></div>
+
+  <div class="grid u-inline-19">
+    <div class="card">
+      <h3>Details</h3>
+      <label for="workspaceId">Workspace</label><select id="workspaceId"><option value="">Select workspace</option></select>
+      <label for="countryCode">Country</label><select id="countryCode"><option value="">Select country</option></select>
+      <label>Type
+        <select id="docType">
+          <option value="invoice">Invoice</option>
+          <option value="credit_note">Credit note</option>
+          <option value="proforma">Proforma</option>
+        </select>
+      </label>
+      <label>Currency <input id="currency" type="text" maxlength="3" placeholder="Set by selected country pack" /></label><label for="reportingCurrency">Optional reporting currency (Professional+)</label><input id="reportingCurrency" type="text" maxlength="3" placeholder="e.g. USD"><button id="fetchFx" type="button" class="btn secondary">Fetch ECB exchange rate</button><p id="fxStatus" class="muted"></p>
+      <label>Issue date <input id="issueDate" type="date" /></label>
+      <label>Due date <input id="dueDate" type="date" /></label>
+      <label>Language <input id="language" type="text" placeholder="Set by selected country pack" /></label>
+    </div>
+    <div class="card">
+      <h3>Seller</h3>
+      <label>Name <input id="sellerName" type="text" /></label>
+      <label>Tax ID <input id="sellerTaxId" type="text" /></label>
+      <label>Address <input id="sellerAddress" type="text" /></label>
+      <h3 class="u-inline-05">Buyer</h3>
+      <label>Name <input id="buyerName" type="text" /></label>
+      <label>Tax ID <input id="buyerTaxId" type="text" /></label>
+      <label>Address <input id="buyerAddress" type="text" /></label>
+    </div>
+  </div>
+
+  <div class="card u-inline-05">
+    <h3>Line items</h3>
+    <div id="lines"></div>
+    <button type="button" class="btn secondary" id="addLine">Add line</button>
+    <div class="u-inline-05">
+      <strong>Totals</strong>
+      <pre id="totalsPreview" class="muted u-inline-20"></pre>
+    </div>
+  </div>
+
+  <div class="card u-inline-05">
+    <label>Notes <textarea id="notes" rows="2"></textarea></label>
+    <label>Payment terms <input id="paymentTerms" type="text" /></label>
+    <label class="u-inline-21">
+      <input type="checkbox" id="mandateAck" />
+      <span>I understand this is not a government e-invoice and I am responsible for checking whether I must issue through the tax authority.</span>
+    </label>
+    <div class="u-inline-22">
+      <button type="button" class="btn secondary" id="saveDraft">Save draft</button>
+      <button type="button" class="btn" id="issueBtn">Issue invoice</button>
+    </div>
+    <p id="statusMsg" class="muted u-inline-12"></p>
+  </div>
+
+  <p id="disclaimer" class="muted u-inline-23"></p>
+</div>
+</body>
+</html>

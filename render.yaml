@@ -1,0 +1,415 @@
+services:
+  - type: web
+    name: veralo-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars: &app_env
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "10"
+      - key: EDGE_LOCK
+        value: "false"
+      - key: EDGE_SHARED_SECRET
+        sync: false
+      - key: COOKIE_DOMAIN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PRIMARY_URL
+        sync: false
+      - key: BACKUP_URL
+        sync: false
+      - key: DAYTONA_PREVIEW_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: FRONTEND_BASE_URL
+        sync: false
+      - key: API_PUBLIC_ORIGIN
+        sync: false
+      - key: BRAND_NAME
+        value: VERALO
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OWNER_BOOTSTRAP_SECRET
+        sync: false
+      - key: OWNER_COUNTRY_CODE
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: AUTH_COOKIES
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: ALLOW_BEARER_AUTH
+        value: "false"
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+      - key: S3_FORCE_PATH_STYLE
+        value: "false"
+      - key: CLAMAV_HOST
+        fromService:
+          type: pserv
+          name: veralo-clamav
+          property: host
+      - key: CLAMAV_PORT
+        value: "3310"
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_TAX_ENABLED
+        value: "false"
+      - key: PRICING_GROUPS_JSON
+        sync: false
+      - key: TRIAL_DAYS
+        value: "3"
+      - key: TRIAL_EXTENSION_ENABLED
+        value: "true"
+      - key: PHONE_VERIFY_PROVIDER
+        sync: false
+      - key: PHONE_VERIFY_CHANNEL
+        value: sms
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_VERIFY_SERVICE_SID
+        sync: false
+      - key: PHONE_LOOKUP_ENABLED
+        value: "false"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: TURNSTILE_SITE_KEY
+        sync: false
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: AI_PROVIDER_MONTHLY_LIMIT
+        value: "60000"
+      - key: PACK_SOURCE_MAX_AGE_DAYS
+        value: "90"
+      - key: RULE_REPORT_THRESHOLD
+        value: "3"
+      - key: RULE_REPORT_WINDOW_DAYS
+        value: "30"
+      - key: MAX_UPLOAD_BYTES
+        value: "52428800"
+      - key: OCR_MAX_PAGES
+        value: "200"
+      - key: OCR_MAX_PIXELS
+        value: "50000000"
+      - key: GOV_EINVOICING_ENABLED
+        value: "false"
+      - key: EMAIL_IN_ENABLED
+        value: "false"
+      - key: CLIENT_UPLOAD_LINKS_ENABLED
+        value: "false"
+      - key: BULK_FIX_ENABLED
+        value: "false"
+      - key: PARTNER_PROGRAMME_ENABLED
+        value: "false"
+      - key: SENTRY_DSN
+        sync: false
+      - key: ALERT_WEBHOOK_URL
+        sync: false
+
+  - type: worker
+    name: veralo-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    dockerCommand: node src/worker.js
+    envVars: *app_env
+
+  - type: pserv
+    name: veralo-clamav
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile.clamav
+    dockerContext: ./backend
+    disk:
+      name: clamav-signatures
+      mountPath: /var/lib/clamav
+      sizeGB: 2
+
+  - type: cron
+    name: veralo-retention
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 2 * * *"
+    dockerCommand: node scripts/run-locked.js run-retention.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+  - type: cron
+    name: veralo-backup
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 3 * * *"
+    dockerCommand: node scripts/run-locked.js backup.sh
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: BACKUP_ENCRYPTION_KEY
+        sync: false
+      - key: BACKUP_S3_BUCKET
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+  - type: cron
+    name: veralo-backup-objects
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "30 3 * * *"
+    dockerCommand: node scripts/run-locked.js backup-objects.sh
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: BACKUP_S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+  - type: cron
+    name: veralo-restore-test
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 4 * * 0"
+    dockerCommand: node scripts/run-locked.js restore-test.sh
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: RESTORE_TEST_DATABASE_URL
+        sync: false
+      - key: BACKUP_ENCRYPTION_KEY
+        sync: false
+      - key: BACKUP_S3_BUCKET
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+  - type: cron
+    name: veralo-source-check
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 5 * * *"
+    dockerCommand: node scripts/run-locked.js check-pack-sources.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY
+        sync: false
+      - key: S3_SECRET_KEY
+        sync: false
+
+  - type: cron
+    name: veralo-expire-reviews
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 6 * * *"
+    dockerCommand: node scripts/run-locked.js expire-reviews.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+
+  - type: cron
+    name: veralo-billing-dunning
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    schedule: "0 7 * * *"
+    dockerCommand: node scripts/run-locked.js billing-dunning.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+
+
+  - type: cron
+    name: veralo-cleanup-rate-limits
+    runtime: docker
+    plan: starter
+    schedule: "*/15 * * * *"
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerCommand: node scripts/run-locked.js cleanup-rate-limits.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: INSTANCE_ROLE
+        value: primary
+      - key: RUN_SCHEDULED_JOBS
+        value: "true"
+      - key: DB_POOL_MAX
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veralo-db
+          property: connectionString
+
+databases:
+  - name: veralo-db
+    databaseName: veralo
+    user: veralo
+    plan: basic-256mb
