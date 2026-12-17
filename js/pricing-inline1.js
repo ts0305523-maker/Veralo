@@ -1,0 +1,1 @@
+document.getElementById('disclaimer').textContent=(window.PZX_CONFIG&&window.PZX_CONFIG.DISCLAIMER)||'VERALO is a document preparation and validation-support tool, not tax, legal or accounting advice.';
