@@ -1,0 +1,1 @@
+'use strict';const r=require('express').Router();const {requireAuth}=require('../middleware/auth');r.post('/chat',requireAuth,(req,res)=>res.status(410).json({error:'The legacy unscoped chat endpoint is retired. Use POST /api/assistant/chat with a workspace_id so document and country context is permission-filtered.',code:'USE_WORKSPACE_ASSISTANT'}));module.exports=r;
