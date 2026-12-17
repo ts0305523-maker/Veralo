@@ -1,0 +1,6 @@
+FROM clamav/clamav:stable
+USER root
+RUN mkdir -p /var/run/clamav /var/lib/clamav && chown -R clamav:clamav /var/run/clamav /var/lib/clamav
+USER clamav
+EXPOSE 3310
+HEALTHCHECK --interval=60s --timeout=10s --start-period=180s --retries=5 CMD clamdscan --ping 1 || exit 1

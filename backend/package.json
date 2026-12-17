@@ -1,0 +1,46 @@
+{
+  "name": "project-zero-x-api",
+  "version": "4.0.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "worker": "node src/worker.js",
+    "test:ci": "node --test",
+    "lint": "node scripts/lint.js",
+    "link-check": "node scripts/link-check.js",
+    "sync-stripe-prices": "node scripts/sync-stripe-prices.js",
+    "backup": "bash scripts/backup.sh",
+    "backup:objects": "bash scripts/backup-objects.sh",
+    "restore-test": "bash scripts/restore-test.sh",
+    "migrations:check": "node scripts/check-migrations.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "pg": "^8.13.1",
+    "stripe": "^17.5.0",
+    "zod": "^3.24.1",
+    "nodemailer": "^6.10.1",
+    "tesseract.js": "^7.0.0",
+    "pdf-parse": "^1.1.1",
+    "express-async-errors": "^3.1.1",
+    "speakeasy": "^2.0.0",
+    "qrcode": "^1.5.4",
+    "cookie-parser": "^1.4.7",
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
+    "libphonenumber-js": "^1.11.20"
+  }
+}
