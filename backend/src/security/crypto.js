@@ -1,0 +1,9 @@
+'use strict';
+const crypto=require('node:crypto');
+function keyFrom(envName){const hex=process.env[envName];if(!hex||!/^[a-f0-9]{64}$/i.test(hex))throw new Error(`${envName} must be 64 hex characters`);return Buffer.from(hex,'hex');}
+function keyId(key){return crypto.createHash('sha256').update(key).digest('hex').slice(0,12);}
+function encrypt(text){const key=keyFrom('ENCRYPTION_KEY'),iv=crypto.randomBytes(12),cipher=crypto.createCipheriv('aes-256-gcm',key,iv),enc=Buffer.concat([cipher.update(String(text),'utf8'),cipher.final()]),tag=cipher.getAuthTag();return `v1:${keyId(key)}:${Buffer.concat([iv,tag,enc]).toString('base64')}`;}
+function decrypt(payload){const raw=String(payload);let blob=raw,key=keyFrom('ENCRYPTION_KEY');if(raw.startsWith('v1:')){const parts=raw.split(':');if(parts.length!==3)throw new Error('Invalid encrypted value format');const id=parts[1];const active=keyFrom('ENCRYPTION_KEY');if(keyId(active)===id)key=active;else if(process.env.ENCRYPTION_KEY_PREVIOUS){const prev=keyFrom('ENCRYPTION_KEY_PREVIOUS');if(keyId(prev)===id)key=prev;else throw new Error('No configured key matches encrypted value key id');}else throw new Error('Encrypted value requires previous key during rotation');blob=parts[2];}
+ const buf=Buffer.from(blob,'base64');if(buf.length<29)throw new Error('Invalid encrypted value');const iv=buf.subarray(0,12),tag=buf.subarray(12,28),data=buf.subarray(28),decipher=crypto.createDecipheriv('aes-256-gcm',key,iv);decipher.setAuthTag(tag);return Buffer.concat([decipher.update(data),decipher.final()]).toString('utf8');}
+function hashToken(token){return crypto.createHash('sha256').update(token).digest('hex');}function randomToken(bytes=32){return crypto.randomBytes(bytes).toString('hex');}
+module.exports={encrypt,decrypt,hashToken,randomToken,keyId};
